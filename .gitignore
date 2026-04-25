@@ -1,0 +1,15 @@
+# Ambientes virtuais
+venv/
+env/
+.env/
+
+# Arquivos de cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos de sistema do Mac
+.DS_Store
+
+# Logs e outros
+*.log
