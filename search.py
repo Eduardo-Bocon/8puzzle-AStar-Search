@@ -1,5 +1,3 @@
-# search.py
-
 import heapq
 import time
 import puzzle8
@@ -24,7 +22,6 @@ def a_star_search(initial_state, heuristic_fn):
     frontier = []
     heapq.heappush(frontier, start_node)
     
-    # Mapeia estados rapidamente
     frontier_dict = {initial_state: start_node}
     explored = set()
     
@@ -38,7 +35,6 @@ def a_star_search(initial_state, heuristic_fn):
             
         current_node = heapq.heappop(frontier)
         
-        # Ignora se ja foi expandido melhor
         if current_node.state in explored:
             continue
             
@@ -61,7 +57,6 @@ def a_star_search(initial_state, heuristic_fn):
                 
             child_node = Node(child_state, current_node, action, child_g, heuristic_fn(child_state))
             
-            # Atualiza se encontrou um caminho melhor
             if child_state in frontier_dict:
                 existing_node = frontier_dict[child_state]
                 if child_g < existing_node.g:

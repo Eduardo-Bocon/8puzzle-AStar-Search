@@ -1,12 +1,9 @@
-# heuristics.py
-
 def h1_uniform_cost(state):
     # 1. Custo Uniforme (sem heuristica)
     return 0
 
 def h2_non_admissible(state):
     # 2. Heuristica Nao Admissivel
-    # Multiplica Manhattan para forcar uma busca rapida mas subotima
     return h4_manhattan_distance(state) * 3
 
 def h3_misplaced_tiles(state):
@@ -14,7 +11,6 @@ def h3_misplaced_tiles(state):
     goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
     misplaced = 0
     for i in range(9):
-        # Ignora a contagem da casa vazia (0)
         if state[i] != 0 and state[i] != goal[i]:
             misplaced += 1
     return misplaced
